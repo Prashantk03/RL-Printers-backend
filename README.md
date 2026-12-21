@@ -1,4 +1,4 @@
-# RL Printers – Backend API
+# RL Printers – Backend
 
 The backend service for **RL Printers**, a printing services management platform. Built using Node.js, Express, TypeScript, and MongoDB, it provides REST APIs for authentication, customer management, enquiries, file uploads, quotations, and order management.
 
