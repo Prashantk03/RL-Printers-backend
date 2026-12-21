@@ -18,10 +18,24 @@ import customerQuotationRoutes from "./routes/customerQuotationRoutes";
 import { protect } from "./middleware/authMiddleware";
 import { errorHandler } from "./middleware/errorMiddleware";
 
-
 const app = express();
 
-app.use(cors());
+const allowedOrigins = ["http://localhost:5173", process.env.CLIENT_URL].filter(
+  Boolean,
+);
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      return callback(new Error("Not allowed by CORS"));
+    },
+  }),
+);
+
 app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api/orders", orderRoutes);
@@ -37,7 +51,7 @@ app.use("/api/customer/quotations", customerQuotationRoutes);
 app.use("/api/test-email", emailTestRoutes);
 
 app.get("/", (req, res) => {
-    res.send("RL Printers API running");
+  res.send("RL Printers API running");
 });
 app.get("/api/protected", protect, (req, res) => {
   res.json({ message: "You accessed a protected route" });
